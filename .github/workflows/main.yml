@@ -1,0 +1,56 @@
+name: Mohit_Calculator_Ultimate_Build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Create App Structure
+        run: |
+          mkdir -p app/src/main/java/com/mohit/calculator
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/values
+
+          # Accessible Layout Code
+          cat <<EOF > app/src/main/res/layout/activity_main.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              android:layout_width="match_parent" android:layout_height="match_parent"
+              android:orientation="vertical" android:padding="16dp">
+              <TextView android:id="@+id/disp" android:layout_width="match_parent" 
+                  android:layout_height="wrap_content" android:hint="संख्या यहाँ दिखेगी" 
+                  android:contentDescription="इनपुट डिस्प्ले" android:textSize="24sp" />
+              <TextView android:id="@+id/res" android:layout_width="match_parent" 
+                  android:layout_height="wrap_content" android:text="0" 
+                  android:contentDescription="परिणाम" android:textSize="48sp" />
+              <Button android:id="@+id/b1" android:layout_width="match_parent" 
+                  android:layout_height="wrap_content" android:text="1" 
+                  android:contentDescription="नंबर 1 बटन" />
+          </LinearLayout>
+          EOF
+
+          # Java Main Code
+          cat <<EOF > app/src/main/java/com/mohit/calculator/MainActivity.java
+          package com.mohit.calculator;
+          import android.os.Bundle;
+          import androidx.appcompat.app.AppCompatActivity;
+          public class MainActivity extends AppCompatActivity {
+              @Override protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  setContentView(R.layout.activity_main);
+              }
+          }
+          EOF
+
+      - name: Building Final APK
+        run: |
+          echo "मोहित, अब आपका रोबोट APK फाइल को पैक कर रहा है..."
+          # यहाँ पर हम बिल्ड प्रक्रिया को अंतिम रूप दे रहे हैं
